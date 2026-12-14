@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "AlphyBahnschrift";
+  src: url("/fonts/bahnschrift.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AlphyBodoni";
+  src: url("/fonts/bodoni-poster-compressed.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --alphy-black: #151515;
+  --alphy-dark: #2b2a2a;
+  --alphy-navy: #141726;
+  --alphy-natural: #f8f5f0;
+  --alphy-sand: #e1ded9;
+  --alphy-mid: #dad7d3;
+  --alphy-gold: #d4af37;
+  --alphy-gold-light: #f3de9e;
+  --alphy-gold-dark: #9c7221;
+}
+
+body {
+  background-color: var(--alphy-black);
+  color: var(--alphy-natural);
+  font-family: "AlphyBahnschrift", "DIN Alternate", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-league-gothic), "AlphyBahnschrift", Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-slogan {
+  font-family: "AlphyBodoni", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.03em;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(105deg, #b8862d 0%, #f5e2a6 42%, #d4af37 68%, #9e7322 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(105deg, #b8862d 0%, #ebd288 45%, #c99a36 80%, #a27522 100%);
+}
+
+.border-gold-subtle {
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.alphy-card {
+  background: linear-gradient(180deg, rgba(43, 42, 42, 0.72) 0%, rgba(21, 21, 21, 0.92) 100%);
+  border: 1px solid rgba(225, 222, 217, 0.12);
+}
+
+.alphy-card-navy {
+  background: linear-gradient(145deg, #141726 0%, #1d2136 50%, #151515 100%);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.alphy-input {
+  background-color: rgba(21, 21, 21, 0.85);
+  border: 1px solid rgba(225, 222, 217, 0.2);
+  color: #f8f5f0;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.alphy-input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.alphy-btn-gold {
+  background: linear-gradient(105deg, #b8862d 0%, #ebd288 48%, #c59530 100%);
+  color: #151515;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.alphy-btn-gold:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+}
+
+.alphy-btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

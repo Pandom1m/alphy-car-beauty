@@ -1,0 +1,251 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(cuid())
+  email           String         @unique
+  passwordHash    String
+  name            String
+  phone           String?
+  role            String         @default("USER") // USER | ADMIN
+  preferredLocale String         @default("tr") // tr | en | de
+  loyaltyPoints   Int            @default(0)
+  avatarUrl       String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  vehicles        Vehicle[]
+  bookings        Booking[]
+  posts           Post[]
+  comments        Comment[]
+  likes           PostLike[]
+  reviews         BranchReview[]
+}
+
+model Vehicle {
+  id         String    @id @default(cuid())
+  userId     String
+  brand      String
+  model      String
+  year       Int
+  plate      String
+  color      String
+  segment    String    @default("SEDAN") // HATCHBACK | SEDAN | COUPE | SUV | PICKUP
+  photosJson String    @default("[]")
+  notes      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings   Booking[]
+  posts      Post[]
+}
+
+model Branch {
+  id        String         @id @default(cuid())
+  slug      String         @unique
+  city      String
+  country   String
+  nameTr    String
+  nameEn    String
+  nameDe    String
+  descTr    String
+  descEn    String
+  descDe    String
+  address   String
+  phone     String
+  email     String
+  openHour  Int            @default(8)
+  closeHour Int            @default(22)
+  lat       Float          @default(39.889)
+  lng       Float          @default(32.712)
+  imageUrl  String
+  isActive  Boolean        @default(true)
+  createdAt DateTime       @default(now())
+
+  washBays  WashBay[]
+  bookings  Booking[]
+  reviews   BranchReview[]
+  posts     Post[]
+}
+
+model WashBay {
+  id            String    @id @default(cuid())
+  branchId      String
+  code          String
+  nameTr        String
+  nameEn        String
+  nameDe        String
+  priceTwoHours Float     @default(450)
+  hasFoamCannon Boolean   @default(true)
+  hasVacuum     Boolean   @default(true)
+  hasHotWater   Boolean   @default(true)
+  isActive      Boolean   @default(true)
+
+  branch        Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  bookings      Booking[]
+
+  @@unique([branchId, code])
+}
+
+model Service {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  category        String    @default("DETAILING") // PACKAGE | POLISH | CERAMIC | INTERIOR | PPF
+  nameTr          String
+  nameEn          String
+  nameDe          String
+  descTr          String
+  descEn          String
+  descDe          String
+  featuresTrJson  String    @default("[]")
+  featuresEnJson  String    @default("[]")
+  featuresDeJson  String    @default("[]")
+  basePrice       Float
+  durationMinutes Int       @default(180)
+  isPopular       Boolean   @default(false)
+  imageUrl        String
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+
+  bookings        Booking[]
+}
+
+model Coupon {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  discountType  String    @default("PERCENT") // PERCENT | FIXED
+  discountValue Float
+  minAmount     Float     @default(0)
+  maxUses       Int       @default(100)
+  usedCount     Int       @default(0)
+  expiresAt     DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+
+  bookings      Booking[]
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  bookingCode    String        @unique
+  userId         String
+  branchId       String
+  vehicleId      String?
+  vehicleSegment String?       // BINEK | SUV | PICKUP | TICARI
+  type           String        // SELF_WASH | DETAILING
+  washBayId      String?
+  serviceId      String?
+  startTime      DateTime
+  endTime        DateTime
+  status         String        @default("PENDING") // PENDING | CONFIRMED | IN_PROGRESS | COMPLETED | CANCELLED
+  baseAmount     Float
+  discountAmount Float         @default(0)
+  pointsUsed     Int           @default(0)
+  pointsAwarded  Int           @default(0)
+  totalAmount    Float
+  couponId       String?
+  notes          String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  branch         Branch        @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  vehicle        Vehicle?      @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  washBay        WashBay?      @relation(fields: [washBayId], references: [id], onDelete: SetNull)
+  service        Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  coupon         Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  payment        Payment?
+  review         BranchReview?
+
+  @@index([branchId, startTime, endTime])
+  @@index([userId, createdAt])
+}
+
+model Payment {
+  id           String    @id @default(cuid())
+  bookingId    String    @unique
+  provider     String    @default("MOCK") // MOCK | STRIPE
+  providerTxId String
+  status       String    @default("PENDING") // PENDING | PAID | FAILED | REFUNDED
+  amount       Float
+  currency     String    @default("TRY")
+  cardLast4    String?
+  cardBrand    String?
+  receiptJson  String    @default("{}")
+  paidAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  booking      Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id                 String     @id @default(cuid())
+  userId             String
+  vehicleId          String?
+  branchId           String?
+  category           String     @default("SHOWCASE") // BEFORE_AFTER | SHOWCASE | DETAILING_TIPS | SELF_WASH | QA
+  title              String
+  content            String
+  mediaType          String     @default("NONE") // NONE | IMAGE | BEFORE_AFTER | STUDIO_TEMPLATE | VIDEO
+  mediaUrl           String?
+  beforeImageUrl     String?
+  afterImageUrl      String?
+  templateConfigJson String?
+  isPinned           Boolean    @default(false)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  user               User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicle            Vehicle?   @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  branch             Branch?    @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  comments           Comment[]
+  likes              PostLike[]
+
+  @@index([category, createdAt])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  postId    String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PostLike {
+  id        String   @id @default(cuid())
+  postId    String
+  userId    String
+  createdAt DateTime @default(now())
+
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+}
+
+model BranchReview {
+  id        String   @id @default(cuid())
+  branchId  String
+  userId    String
+  bookingId String?  @unique
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking   Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+}
