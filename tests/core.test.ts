@@ -126,10 +126,21 @@ describe("Pluggable Payment Providers (Mock Sandbox & Stripe)", () => {
 });
 
 describe("Multi-language i18n (TR / EN / DE)", () => {
-  it("contains complete top-level sections across all 3 locales", () => {
-    const trKeys = Object.keys(MESSAGES.tr).sort();
-    expect(Object.keys(MESSAGES.en).sort()).toEqual(trKeys);
-    expect(Object.keys(MESSAGES.de).sort()).toEqual(trKeys);
+  it("contains complete nested keys across all 3 locales", () => {
+    const collectKeys = (obj: Record<string, unknown>, prefix = ""): string[] =>
+      Object.entries(obj)
+        .flatMap(([k, v]) => {
+          const path = prefix ? `${prefix}.${k}` : k;
+          if (v && typeof v === "object" && !Array.isArray(v)) {
+            return collectKeys(v as Record<string, unknown>, path);
+          }
+          return [path];
+        })
+        .sort();
+
+    const trKeys = collectKeys(MESSAGES.tr as unknown as Record<string, unknown>);
+    expect(collectKeys(MESSAGES.en as unknown as Record<string, unknown>)).toEqual(trKeys);
+    expect(collectKeys(MESSAGES.de as unknown as Record<string, unknown>)).toEqual(trKeys);
   });
 
   it("formats localized currency and resolves localized DB fields", () => {

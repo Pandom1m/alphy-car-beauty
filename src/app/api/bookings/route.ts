@@ -203,6 +203,13 @@ export async function POST(req: Request) {
       userAvailablePoints: user.loyaltyPoints,
     });
 
+    if (validCoupon && pricing.adjustedAmount < validCoupon.minAmount) {
+      return NextResponse.json(
+        { error: `Minimum order amount for this coupon is ${validCoupon.minAmount} TRY` },
+        { status: 400 }
+      );
+    }
+
     const bookingCode = generateBookingCode();
     const provider = getPaymentProvider();
 

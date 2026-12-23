@@ -114,7 +114,7 @@ export default function LoginPage() {
               }}
               className="flex-1 rounded border border-[#E1DED9]/20 py-1.5 text-[11px] font-semibold hover:border-[#D4AF37] hover:text-[#F3DE9E]"
             >
-              Demo Üye Doldur
+              {t.auth.fillDemoMember}
             </button>
             <button
               type="button"
@@ -124,7 +124,7 @@ export default function LoginPage() {
               }}
               className="flex-1 rounded border border-[#D4AF37]/30 py-1.5 text-[11px] font-semibold text-[#F3DE9E] hover:bg-[#D4AF37]/15"
             >
-              Admin Doldur
+              {t.auth.fillAdmin}
             </button>
           </div>
         </div>

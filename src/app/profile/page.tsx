@@ -410,10 +410,10 @@ export default function ProfilePage() {
                     onChange={(e) => setVSegment(e.target.value)}
                     className="alphy-input text-sm"
                   >
-                    <option value="BINEK">Binek / Sedan / Hatchback (1.0x)</option>
-                    <option value="SUV">SUV (+20%)</option>
-                    <option value="PICKUP">Pickup (+30%)</option>
-                    <option value="TICARI">Ticari / Van (+40%)</option>
+                    <option value="BINEK">{t.booking.bodyTypes.BINEK}</option>
+                    <option value="SUV">{t.booking.bodyTypes.SUV}</option>
+                    <option value="PICKUP">{t.booking.bodyTypes.PICKUP}</option>
+                    <option value="TICARI">{t.booking.bodyTypes.TICARI}</option>
                   </select>
                 </div>
               </div>
@@ -663,7 +663,7 @@ export default function ProfilePage() {
                         onClick={() => handleReschedulePlusOneDay(b)}
                         className="rounded-lg border border-[#E1DED9]/25 px-3 py-1.5 text-xs hover:border-[#D4AF37]"
                       >
-                        +1 Gün ({t.profile.reschedule})
+                        {t.profile.reschedulePlusOneDay} ({t.profile.reschedule})
                       </button>
                       <button
                         type="button"
@@ -784,39 +784,39 @@ export default function ProfilePage() {
             </div>
             <div className="space-y-2 text-xs">
               <div className="flex justify-between">
-                <span>Kod:</span>
+                <span>{t.profile.receiptCode}:</span>
                 <span className="font-bold">{receiptModal.bookingCode}</span>
               </div>
               <div className="flex justify-between">
-                <span>Şube:</span>
+                <span>{t.profile.receiptBranch}:</span>
                 <span className="font-semibold">
                   {localized(receiptModal.branch as unknown as Record<string, unknown>, "name", locale)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span>Tarih:</span>
+                <span>{t.profile.receiptDate}:</span>
                 <span>{formatDateTime(receiptModal.startTime, locale)}</span>
               </div>
               {receiptModal.payment && (
                 <>
                   <div className="flex justify-between">
-                    <span>İşlem ID:</span>
+                    <span>{t.profile.receiptTxId}:</span>
                     <span className="font-mono">{receiptModal.payment.providerTxId}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Kart:</span>
+                    <span>{t.profile.receiptCard}:</span>
                     <span>
                       {receiptModal.payment.cardBrand} •••• {receiptModal.payment.cardLast4}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Durum:</span>
+                    <span>{t.profile.receiptStatus}:</span>
                     <span className="font-bold">{receiptModal.payment.status}</span>
                   </div>
                 </>
               )}
               <div className="flex justify-between border-t border-[#DAD7D3] pt-2 text-base font-bold">
-                <span>Toplam:</span>
+                <span>{t.profile.receiptTotal}:</span>
                 <span>{formatPrice(receiptModal.totalAmount, locale)}</span>
               </div>
             </div>
@@ -825,7 +825,7 @@ export default function ProfilePage() {
               onClick={() => window.print()}
               className="w-full rounded-lg bg-[#141726] py-2.5 text-xs font-bold uppercase tracking-wider text-[#F3DE9E]"
             >
-              Yazdır / PDF
+              {t.profile.printPdf}
             </button>
           </div>
         </div>

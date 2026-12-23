@@ -27,11 +27,11 @@ export default function RegisterPage() {
     setError("");
 
     if (password.length < 6) {
-      setError("Şifre en az 6 karakter olmalıdır.");
+      setError(t.auth.passwordTooShort);
       return;
     }
     if (password !== confirmPassword) {
-      setError("Girilen şifreler eşleşmiyor.");
+      setError(t.auth.passwordMismatch);
       return;
     }
 
@@ -71,7 +71,7 @@ export default function RegisterPage() {
           <p className="mt-1 text-sm text-[#DAD7D3]/80">{t.auth.registerSubtitle}</p>
           <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-3 py-1 text-[11px] font-semibold text-[#F3DE9E]">
             <Award className="h-3.5 w-3.5 text-[#D4AF37]" />
-            +100 Hoş Geldin Puanı (10 ₺ değerinde)
+            {t.auth.welcomePointsBadge}
           </span>
         </div>
 
@@ -93,7 +93,7 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="alphy-input"
-              placeholder="Ad Soyad"
+              placeholder={t.auth.name}
             />
           </div>
 
@@ -136,7 +136,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="alphy-input pr-10"
-                placeholder="En az 6 karakter"
+                placeholder={t.auth.passwordMinPlaceholder}
               />
               <button
                 type="button"
@@ -151,7 +151,7 @@ export default function RegisterPage() {
 
           <div>
             <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#E1DED9]/80">
-              {t.auth.password} (Tekrar)
+              {t.auth.confirmPassword}
             </label>
             <input
               type={showPass ? "text" : "password"}
@@ -160,7 +160,7 @@ export default function RegisterPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="alphy-input"
-              placeholder="Şifrenizi tekrar girin"
+              placeholder={t.auth.confirmPasswordPlaceholder}
             />
           </div>
 

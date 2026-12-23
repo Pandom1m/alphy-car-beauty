@@ -572,7 +572,7 @@ export default function AdminPage() {
                         : "bg-zinc-800 text-zinc-400"
                     }`}
                   >
-                    {c.isActive ? "AKTİF" : "PASİF"}
+                    {c.isActive ? t.admin.activeBadge : t.admin.inactiveBadge}
                   </button>
                   <button
                     type="button"

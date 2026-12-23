@@ -107,13 +107,10 @@ export async function PATCH(
     }
   }
 
-  const updated = await prisma.$transaction(async (tx) => {
-    const b = await tx.booking.update({
-      where: { id },
-      data,
-      include: { branch: true, vehicle: true, washBay: true, service: true, payment: true },
-    });
+  const isCancelling =
+    parsed.data.status === "CANCELLED" && existing.status !== "CANCELLED";
 
+  const updated = await prisma.$transaction(async (tx) => {
     if (pointsToAward > 0) {
       await tx.user.update({
         where: { id: existing.userId },
@@ -121,7 +118,14 @@ export async function PATCH(
       });
     }
 
-    if (parsed.data.status === "CANCELLED" && existing.payment?.status === "PAID") {
+    if (isCancelling && existing.pointsUsed > 0) {
+      await tx.user.update({
+        where: { id: existing.userId },
+        data: { loyaltyPoints: { increment: existing.pointsUsed } },
+      });
+    }
+
+    if (isCancelling && existing.payment?.status === "PAID") {
       const provider = getPaymentProvider();
       await provider.refund(existing.payment.providerTxId, existing.payment.amount);
       await tx.payment.update({
@@ -129,6 +133,12 @@ export async function PATCH(
         data: { status: "REFUNDED" },
       });
     }
+
+    const b = await tx.booking.update({
+      where: { id },
+      data,
+      include: { branch: true, vehicle: true, washBay: true, service: true, payment: true },
+    });
 
     return b;
   });

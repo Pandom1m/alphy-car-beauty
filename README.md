@@ -18,10 +18,16 @@ Premium oto yıkama, 2 saatlik self-servis (kendin yıka) peron rezervasyonu, pr
 ## Kurulum ve Çalıştırma
 
 ```bash
+# 1. Ortam değişkenlerini hazırlayın (Windows CMD: copy .env.example .env)
+cp .env.example .env
+
+# 2. Bağımlılıkları kurun ve veritabanını oluşturun
 npm install
 npx prisma generate
 npx prisma db push
 npx tsx prisma/seed.ts
+
+# 3. Uygulamayı başlatın
 npm run dev
 ```
 

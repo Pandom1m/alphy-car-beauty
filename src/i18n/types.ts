@@ -66,6 +66,14 @@ export interface Messages {
     noAccount: string;
     haveAccount: string;
     demoHint: string;
+    fillDemoMember: string;
+    fillAdmin: string;
+    confirmPassword: string;
+    passwordTooShort: string;
+    passwordMismatch: string;
+    welcomePointsBadge: string;
+    passwordMinPlaceholder: string;
+    confirmPasswordPlaceholder: string;
   };
   branches: {
     title: string;
@@ -76,6 +84,7 @@ export interface Messages {
     reviewsCount: string;
     directions: string;
     bookHere: string;
+    detailsAndBays: string;
     bayListTitle: string;
     twoHourRental: string;
     reviewsTitle: string;
@@ -157,6 +166,14 @@ export interface Messages {
     viewMyBookings: string;
     newBooking: string;
     loginRequired: string;
+    selectSlotError: string;
+    optionalBadge: string;
+    bodyTypeRequiredBadge: string;
+    activeBookingBadge: string;
+    receiptBranch: string;
+    receiptBodyType: string;
+    receiptDate: string;
+    receiptPayment: string;
   };
   profile: {
     title: string;
@@ -185,8 +202,17 @@ export interface Messages {
     noVehicles: string;
     noBookings: string;
     reschedule: string;
+    reschedulePlusOneDay: string;
     cancelBooking: string;
     receipt: string;
+    receiptCode: string;
+    receiptBranch: string;
+    receiptDate: string;
+    receiptTxId: string;
+    receiptCard: string;
+    receiptStatus: string;
+    receiptTotal: string;
+    printPdf: string;
     status: {
       PENDING: string;
       CONFIRMED: string;
@@ -233,6 +259,7 @@ export interface Messages {
     postTitle: string;
     postCaption: string;
     sharedSuccess: string;
+    loginRequiredToShare: string;
   };
   forum: {
     title: string;
@@ -262,6 +289,15 @@ export interface Messages {
     writeComment: string;
     postComment: string;
     noPosts: string;
+    mediaTextOnly: string;
+    mediaImage: string;
+    mediaBeforeAfter: string;
+    choosePhoto: string;
+    photoUploaded: string;
+    beforePhotoLabel: string;
+    beforeUploaded: string;
+    afterPhotoLabel: string;
+    afterUploaded: string;
   };
   admin: {
     title: string;
@@ -286,6 +322,8 @@ export interface Messages {
     addService: string;
     addCoupon: string;
     pinToggle: string;
+    activeBadge: string;
+    inactiveBadge: string;
   };
   common: {
     loading: string;

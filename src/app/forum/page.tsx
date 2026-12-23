@@ -354,9 +354,9 @@ export default function ForumPage() {
                     onChange={(e) => setPMediaType(e.target.value as PostItem["mediaType"])}
                     className="alphy-input text-xs"
                   >
-                    <option value="NONE">Sadece Metin</option>
-                    <option value="IMAGE">Fotoğraf</option>
-                    <option value="BEFORE_AFTER">Before / After Slider</option>
+                    <option value="NONE">{t.forum.mediaTextOnly}</option>
+                    <option value="IMAGE">{t.forum.mediaImage}</option>
+                    <option value="BEFORE_AFTER">{t.forum.mediaBeforeAfter}</option>
                   </select>
                 </div>
                 <div>
@@ -406,7 +406,7 @@ export default function ForumPage() {
           {!editingPostId && pMediaType === "IMAGE" && (
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#D4AF37]/50 px-4 py-2 text-xs text-[#F3DE9E]">
               <Upload className="h-4 w-4" />
-              {pMediaUrl ? "Fotoğraf Yüklendi ✓" : "Fotoğraf Seç"}
+              {pMediaUrl ? t.forum.photoUploaded : t.forum.choosePhoto}
               <input
                 type="file"
                 accept="image/*"
@@ -420,7 +420,7 @@ export default function ForumPage() {
             <div className="flex flex-wrap gap-3">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#E1DED9]/30 px-4 py-2 text-xs">
                 <Upload className="h-4 w-4 text-[#D4AF37]" />
-                {pBeforeUrl ? "Before Yüklendi ✓" : "Before Fotoğrafı"}
+                {pBeforeUrl ? t.forum.beforeUploaded : t.forum.beforePhotoLabel}
                 <input
                   type="file"
                   accept="image/*"
@@ -430,7 +430,7 @@ export default function ForumPage() {
               </label>
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#D4AF37]/50 px-4 py-2 text-xs text-[#F3DE9E]">
                 <Upload className="h-4 w-4" />
-                {pAfterUrl ? "After Yüklendi ✓" : "After Fotoğrafı"}
+                {pAfterUrl ? t.forum.afterUploaded : t.forum.afterPhotoLabel}
                 <input
                   type="file"
                   accept="image/*"

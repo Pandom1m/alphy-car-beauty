@@ -145,7 +145,7 @@ export default function AlphyStudioPage() {
   async function handleShareToFeed(e: React.FormEvent) {
     e.preventDefault();
     if (!user) {
-      setErrorMsg("Akışta paylaşmak için giriş yapmalısınız.");
+      setErrorMsg(t.studio.loginRequiredToShare);
       return;
     }
     setErrorMsg("");

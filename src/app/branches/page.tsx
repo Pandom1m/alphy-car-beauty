@@ -163,7 +163,7 @@ export default function BranchesPage() {
                   href={`/branches/${branch.slug}`}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#E1DED9]/25 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F8F5F0] hover:border-[#D4AF37] hover:text-[#F3DE9E]"
                 >
-                  {t.branches.reviewsTitle.split(" ")[0]} / Peronlar
+                  {t.branches.detailsAndBays}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a

@@ -398,7 +398,7 @@ function BookingContent() {
       return;
     }
     if (!selectedStartIso || (bookingType === "SELF_WASH" && !selectedBayId)) {
-      setErrorMsg("Lütfen müsait bir tarih ve saat slotu seçin.");
+      setErrorMsg(t.booking.selectSlotError);
       return;
     }
     if (bookingType === "DETAILING" && !pricing.effectiveBodyType) {
@@ -453,7 +453,7 @@ function BookingContent() {
               </div>
               {confirmedBooking.branch && (
                 <div className="flex justify-between">
-                  <span className="text-[#2B2A2A]/70">Şube:</span>
+                  <span className="text-[#2B2A2A]/70">{t.booking.receiptBranch}:</span>
                   <span className="font-semibold">
                     {localized(
                       confirmedBooking.branch as unknown as Record<string, unknown>,
@@ -465,12 +465,12 @@ function BookingContent() {
               )}
               {confirmedBooking.vehicleSegment && (
                 <div className="flex justify-between">
-                  <span className="text-[#2B2A2A]/70">Kasa Tipi:</span>
+                  <span className="text-[#2B2A2A]/70">{t.booking.receiptBodyType}:</span>
                   <span className="font-semibold">{confirmedBooking.vehicleSegment}</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[#2B2A2A]/70">Tarih:</span>
+                <span className="text-[#2B2A2A]/70">{t.booking.receiptDate}:</span>
                 <span className="font-semibold">
                   {formatDateTime(confirmedBooking.startTime, locale)}
                 </span>
@@ -484,7 +484,7 @@ function BookingContent() {
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#2B2A2A]/70">Ödeme:</span>
+                    <span className="text-[#2B2A2A]/70">{t.booking.receiptPayment}:</span>
                     <span>
                       {confirmedBooking.payment.cardBrand} •••• {confirmedBooking.payment.cardLast4} (
                       {confirmedBooking.payment.provider})
@@ -755,11 +755,11 @@ function BookingContent() {
               </h3>
               {bookingType === "SELF_WASH" ? (
                 <span className="rounded-full border border-[#E1DED9]/25 bg-[#2B2A2A] px-3 py-0.5 text-[11px] font-semibold text-[#E1DED9]">
-                  Opsiyonel / Optional
+                  {t.booking.optionalBadge}
                 </span>
               ) : (
                 <span className="rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 px-3 py-0.5 text-[11px] font-bold text-[#F3DE9E]">
-                  Kasa Tipi Zorunlu *
+                  {t.booking.bodyTypeRequiredBadge}
                 </span>
               )}
             </div>
@@ -870,7 +870,7 @@ function BookingContent() {
                           {hasActive && (
                             <span className="mt-1 inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
                               <AlertTriangle className="h-3 w-3" />
-                              Aktif Randevu ({v.activeBookings?.length})
+                              {t.booking.activeBookingBadge} ({v.activeBookings?.length})
                             </span>
                           )}
                         </div>
