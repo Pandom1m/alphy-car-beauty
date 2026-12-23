@@ -4,6 +4,15 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
+  const ifEmpty = process.argv.includes("--if-empty");
+  if (ifEmpty) {
+    const existingUsers = await prisma.user.count();
+    if (existingUsers > 0) {
+      console.log(`Database already seeded (${existingUsers} users found). Skipping seed.`);
+      return;
+    }
+  }
+
   console.log("Seeding Alphy Car Beauty database...");
 
   // Clear existing data in dependency order for idempotent re-seeding

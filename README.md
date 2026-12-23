@@ -2,7 +2,7 @@
 
 > **“ Elegance in Every Detail ”**
 
-Premium oto yıkama, 2 saatlik self-servis (kendin yıka) peron rezervasyonu, profesyonel pasta-cila & 9H seramik detailing randevuları, kişisel araç garajı ve bakım geçmişi, CapCut tarzı **Alphy Studio** Before/After & Reel şablon oluşturucusu, topluluk forumu ve admin paneli içeren Full-Stack **Next.js + TypeScript + Prisma + SQLite** web uygulaması.
+Premium oto yıkama, 2 saatlik self-servis (kendin yıka) peron rezervasyonu, profesyonel pasta-cila & 9H seramik detailing randevuları, kişisel araç garajı ve bakım geçmişi, CapCut tarzı **Alphy Studio** Before/After & Reel şablon oluşturucusu, topluluk forumu ve admin paneli içeren Full-Stack **Next.js + TypeScript + Prisma + PostgreSQL** web uygulaması.
 
 ## Özellikler
 
@@ -19,6 +19,7 @@ Premium oto yıkama, 2 saatlik self-servis (kendin yıka) peron rezervasyonu, pr
 
 ```bash
 # 1. Ortam değişkenlerini hazırlayın (Windows CMD: copy .env.example .env)
+#    ve .env içindeki DATABASE_URL alanına PostgreSQL (ör. Neon/Supabase) adresinizi yazın
 cp .env.example .env
 
 # 2. Bağımlılıkları kurun ve veritabanını oluşturun
@@ -32,6 +33,13 @@ npm run dev
 ```
 
 Uygulama `http://localhost:3000` adresinde çalışacaktır.
+
+## Vercel'e Tek Tıkla Deploy
+
+1. Repoyu [Vercel](https://vercel.com) üzerinde **Import Project** ile bağlayın.
+2. **Storage → Create Database → Neon (PostgreSQL)** seçerek ücretsiz veritabanı ekleyin (`DATABASE_URL` otomatik tanımlanır).
+3. **Environment Variables** içine `JWT_SECRET` (rastgele uzun metin) ve `PAYMENT_PROVIDER="mock"` ekleyin.
+4. **Deploy** edin: [vercel.json](vercel.json) ve `scripts/vercel-build.mjs` sayesinde `prisma generate`, `prisma db push`, ilk kurulum demo verileri (`seed --if-empty`) ve `next build` otomatik çalışır.
 
 ## Hazır Test Hesapları
 

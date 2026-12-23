@@ -52,7 +52,7 @@ export async function setSessionCookie(payload: SessionPayload): Promise<void> {
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.COOKIE_SECURE === "true",
+    secure: process.env.COOKIE_SECURE === "true" || process.env.VERCEL === "1",
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });
